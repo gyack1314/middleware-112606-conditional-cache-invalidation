@@ -1,0 +1,14 @@
+{"at":0,"kind":"request","record":{"id":"zh","uri":"/item","headers":{"language":"zh"},"allow_stale":false}}
+{"at":0,"kind":"request","record":{"id":"en","uri":"/item","headers":{"language":"en"},"allow_stale":false}}
+{"at":1,"kind":"validate","record":{"id":"zh","ticket":"z"}}
+{"at":1,"kind":"validate","record":{"id":"en","ticket":"e"}}
+{"at":2,"kind":"origin","record":{"ticket":"z","status":200,"etag":"W/\"same\"","body":"甲","vary":["language"],"versions":{"entry":1},"ttl":10,"shared":true}}
+{"at":2,"kind":"origin","record":{"ticket":"e","status":200,"etag":"W/\"same\"","body":"A","vary":["language"],"versions":{"entry":1},"ttl":10,"shared":true}}
+{"at":3,"kind":"request","record":{"id":"has-en","uri":"/item","headers":{"language":"en"},"if_none_match":"W/\"same\"","allow_stale":false}}
+{"at":4,"kind":"request","record":{"id":"needs-zh","uri":"/item","headers":{"language":"zh"},"allow_stale":false}}
+{"at":5,"kind":"edit","record":{"edit":"next","floors":{"entry":2}}}
+{"at":6,"kind":"request","record":{"id":"fresh-en","uri":"/item","headers":{"language":"en","layout":"detail"},"allow_stale":false}}
+{"at":7,"kind":"validate","record":{"id":"fresh-en","ticket":"n"}}
+{"at":8,"kind":"origin","record":{"ticket":"n","status":200,"etag":"new","body":"Details","vary":["language","layout"],"versions":{"entry":2},"ttl":10,"shared":true}}
+{"at":9,"kind":"request","record":{"id":"fresh-zh","uri":"/item","headers":{"language":"zh"},"allow_stale":false}}
+{"at":10,"kind":"inspect","record":{"uri":"/item"}}

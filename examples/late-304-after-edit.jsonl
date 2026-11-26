@@ -1,0 +1,13 @@
+{"at":0,"kind":"request","record":{"id":"init","uri":"/item","headers":{"language":"zh"},"allow_stale":false}}
+{"at":1,"kind":"validate","record":{"id":"init","ticket":"initial"}}
+{"at":2,"kind":"origin","record":{"ticket":"initial","status":200,"etag":"a","body":"旧说明","vary":["language"],"versions":{"entry":1,"file":3},"ttl":2,"shared":true}}
+{"at":5,"kind":"request","record":{"id":"slow","uri":"/item","headers":{"language":"zh"},"allow_stale":false}}
+{"at":6,"kind":"validate","record":{"id":"slow","ticket":"older","etag":"a","basis":{"entry":1,"file":3}}}
+{"at":7,"kind":"edit","record":{"edit":"group","floors":{"entry":2,"file":4}}}
+{"at":8,"kind":"request","record":{"id":"strict","uri":"/item","headers":{"language":"zh"},"allow_stale":false}}
+{"at":8,"kind":"request","record":{"id":"reader","uri":"/item","headers":{"language":"zh"},"allow_stale":true}}
+{"at":9,"kind":"origin","record":{"ticket":"older","status":304,"etag":"a","versions":{"entry":1,"file":3}}}
+{"at":10,"kind":"restart","record":{}}
+{"at":11,"kind":"validate","record":{"id":"strict","ticket":"new"}}
+{"at":12,"kind":"origin","record":{"ticket":"new","status":200,"etag":"b","body":"新说明","vary":["language"],"versions":{"entry":2,"file":4},"ttl":5,"shared":true}}
+{"at":13,"kind":"inspect","record":{"edit":"group"}}
